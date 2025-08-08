@@ -1,0 +1,252 @@
+<style>
+    /* Scoped styles for the color-coded dropdown */
+    .status-select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+        background-position: right 0.5rem center;
+        background-repeat: no-repeat;
+        background-size: 1.5em 1.5em;
+        padding-right: 2.5rem;
+        transition: all 0.2s ease-in-out;
+        color: #374151; /* gray-700 */
+    }
+    .status-select.y { background-color: #dcfce7; border-color: #4ade80; color: #166534; } /* green-100, green-400, green-800 */
+    .status-select.n { background-color: #fee2e2; border-color: #f87171; color: #991b1b; } /* red-100, red-400, red-800 */
+    .status-select.p { background-color: #fef3c7; border-color: #fbbf24; color: #92400e; } /* amber-100, amber-400, amber-800 */
+</style>
+
+<!-- Deal Review Title -->
+<h2 class="text-2xl font-bold text-gray-800 mb-6">Deal Review & Qualification Checklist</h2>
+
+<!-- Interactive Checklist using a card-based layout -->
+<div id="deal-review-cards" class="space-y-8">
+
+    <!-- Section: Why Buy? -->
+    <div class="sfdc-card p-0 overflow-hidden">
+        <div class="bg-gray-50 px-6 py-3 border-b border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-800">Why Buy?</h3>
+        </div>
+        <div class="p-6 space-y-8">
+            <!-- Card 1 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-6 items-start">
+                <div class="lg:col-span-4">
+                    <p class="text-base text-gray-700 leading-relaxed">The pain has been identified, indicated in a quantifiable manner, and implicated as a strategic business impact.</p>
+                </div>
+                <div class="lg:col-span-1">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Status</label>
+                    <select class="status-select y w-full border-gray-300 rounded-md font-bold p-2 focus:ring-blue-500 focus:border-blue-500" onchange="updateDropdownColor(this)">
+                        <option value="Y" selected>Yes</option>
+                        <option value="N">No</option>
+                        <option value="P">Partial</option>
+                    </select>
+                </div>
+                <div class="lg:col-span-3">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Notes</label>
+                    <textarea class="w-full bg-white border-gray-300 rounded-md text-sm p-3 focus:ring-blue-500 focus:border-blue-500" rows="4">Pain around global scaling and manual processes is clear from transcripts.</textarea>
+                </div>
+                <div class="lg:col-span-4">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Gap Analysis</label>
+                    <textarea class="w-full bg-white border-gray-300 rounded-md text-sm p-3 focus:ring-blue-500 focus:border-blue-500" rows="4"></textarea>
+                </div>
+            </div>
+            <hr class="border-gray-200"/>
+            <!-- Card 2 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-6 items-start">
+                <div class="lg:col-span-4">
+                    <p class="text-base text-gray-700 leading-relaxed">The buyer has confirmed their key decision-making criteria & 'deciding factors'.</p>
+                </div>
+                <div class="lg:col-span-1">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Status</label>
+                    <select class="status-select p w-full border-gray-300 rounded-md font-bold p-2 focus:ring-blue-500 focus:border-blue-500" onchange="updateDropdownColor(this)">
+                        <option value="Y">Yes</option>
+                        <option value="N">No</option>
+                        <option value="P" selected>Partial</option>
+                    </select>
+                </div>
+                <div class="lg:col-span-3">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Notes</label>
+                    <textarea class="w-full bg-white border-gray-300 rounded-md text-sm p-3 focus:ring-blue-500 focus:border-blue-500" rows="4">Functional criteria are clear, but EB's personal success criteria are unknown.</textarea>
+                </div>
+                <div class="lg:col-span-4">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Gap Analysis</label>
+                    <textarea class="w-full bg-white border-gray-300 rounded-md text-sm p-3 focus:ring-blue-500 focus:border-blue-500" rows="4">Need to confirm Scott's personal metrics for success.</textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Section: Stakeholders -->
+    <div class="sfdc-card p-0 overflow-hidden">
+        <div class="bg-gray-50 px-6 py-3 border-b border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-800">Stakeholders</h3>
+        </div>
+        <div class="p-6 space-y-8">
+            <!-- Card 3 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-6 items-start">
+                <div class="lg:col-span-4">
+                    <p class="text-base text-gray-700 leading-relaxed">It has been confirmed who the budget approver is, and what their priorities from this project are.</p>
+                </div>
+                <div class="lg:col-span-1">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Status</label>
+                    <select class="status-select n w-full border-gray-300 rounded-md font-bold p-2 focus:ring-blue-500 focus:border-blue-500" onchange="updateDropdownColor(this)">
+                        <option value="Y">Yes</option>
+                        <option value="N" selected>No</option>
+                        <option value="P">Partial</option>
+                    </select>
+                </div>
+                <div class="lg:col-span-3">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Notes</label>
+                    <textarea class="w-full bg-white border-gray-300 rounded-md text-sm p-3 focus:ring-blue-500 focus:border-blue-500" rows="4">Scott is the assumed budget holder, but this is not confirmed. His priorities are unknown.</textarea>
+                </div>
+                <div class="lg:col-span-4">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Gap Analysis</label>
+                    <textarea class="w-full bg-white border-gray-300 rounded-md text-sm p-3 focus:ring-blue-500 focus:border-blue-500" rows="4">Confirm with Carly if Scott is the sole budget holder and what he cares about.</textarea>
+                </div>
+            </div>
+            <hr class="border-gray-200"/>
+            <!-- Card 4 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-6 items-start">
+                <div class="lg:col-span-4">
+                    <p class="text-base text-gray-700 leading-relaxed">We have built a champion who possesses influence & access who will gain a personal & professional win out of Bob.</p>
+                </div>
+                <div class="lg:col-span-1">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Status</label>
+                    <select class="status-select y w-full border-gray-300 rounded-md font-bold p-2 focus:ring-blue-500 focus:border-blue-500" onchange="updateDropdownColor(this)">
+                        <option value="Y" selected>Yes</option>
+                        <option value="N">No</option>
+                        <option value="P">Partial</option>
+                    </select>
+                </div>
+                <div class="lg:col-span-3">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Notes</label>
+                    <textarea class="w-full bg-white border-gray-300 rounded-md text-sm p-3 focus:ring-blue-500 focus:border-blue-500" rows="4">Carly is a strong champion, motivated by reducing her team's admin burden.</textarea>
+                </div>
+                <div class="lg:col-span-4">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Gap Analysis</label>
+                    <textarea class="w-full bg-white border-gray-300 rounded-md text-sm p-3 focus:ring-blue-500 focus:border-blue-500" rows="4"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section: Why Bob? -->
+    <div class="sfdc-card p-0 overflow-hidden">
+        <div class="bg-gray-50 px-6 py-3 border-b border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-800">Why Bob?</h3>
+        </div>
+        <div class="p-6 space-y-8">
+            <!-- Card 5 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-6 items-start">
+                <div class="lg:col-span-4">
+                    <p class="text-base text-gray-700 leading-relaxed">Competition has been identified (both internal & external).</p>
+                </div>
+                <div class="lg:col-span-1">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Status</label>
+                    <select class="status-select n w-full border-gray-300 rounded-md font-bold p-2 focus:ring-blue-500 focus:border-blue-500" onchange="updateDropdownColor(this)">
+                        <option value="Y">Yes</option>
+                        <option value="N" selected>No</option>
+                        <option value="P">Partial</option>
+                    </select>
+                </div>
+                <div class="lg:col-span-3">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Notes</label>
+                    <textarea class="w-full bg-white border-gray-300 rounded-md text-sm p-3 focus:ring-blue-500 focus:border-blue-500" rows="4">No competitors mentioned on calls. Are we up against anyone?</textarea>
+                </div>
+                <div class="lg:col-span-4">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Gap Analysis</label>
+                    <textarea class="w-full bg-white border-gray-300 rounded-md text-sm p-3 focus:ring-blue-500 focus:border-blue-500" rows="4">Ask Carly: "Who else are you evaluating to solve this problem?"</textarea>
+                </div>
+            </div>
+            <hr class="border-gray-200"/>
+            <!-- Card 6 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-6 items-start">
+                <div class="lg:col-span-4">
+                    <p class="text-base text-gray-700 leading-relaxed">Can you demonstrate a clear ROI for Bob specifically?</p>
+                </div>
+                <div class="lg:col-span-1">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Status</label>
+                    <select class="status-select p w-full border-gray-300 rounded-md font-bold p-2 focus:ring-blue-500 focus:border-blue-500" onchange="updateDropdownColor(this)">
+                        <option value="Y">Yes</option>
+                        <option value="N">No</option>
+                        <option value="P" selected>Partial</option>
+                    </select>
+                </div>
+                <div class="lg:col-span-3">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Notes</label>
+                    <textarea class="w-full bg-white border-gray-300 rounded-md text-sm p-3 focus:ring-blue-500 focus:border-blue-500" rows="4">ROI is based on benchmarks, not their specific data.</textarea>
+                </div>
+                <div class="lg:col-span-4">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Gap Analysis</label>
+                    <textarea class="w-full bg-white border-gray-300 rounded-md text-sm p-3 focus:ring-blue-500 focus:border-blue-500" rows="4">Work with Carly to get NGP's actual salary/cost data to firm up the ROI.</textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section: Why Now? -->
+    <div class="sfdc-card p-0 overflow-hidden">
+        <div class="bg-gray-50 px-6 py-3 border-b border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-800">Why Now?</h3>
+        </div>
+        <div class="p-6 space-y-8">
+            <!-- Card 7 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-6 items-start">
+                <div class="lg:col-span-4">
+                    <p class="text-base text-gray-700 leading-relaxed">Compelling event - is it prospect, supplier or market led?</p>
+                </div>
+                <div class="lg:col-span-1">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Status</label>
+                    <select class="status-select y w-full border-gray-300 rounded-md font-bold p-2 focus:ring-blue-500 focus:border-blue-500" onchange="updateDropdownColor(this)">
+                        <option value="Y" selected>Yes</option>
+                        <option value="N">No</option>
+                        <option value="P">Partial</option>
+                    </select>
+                </div>
+                <div class="lg:col-span-3">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Notes</label>
+                    <textarea class="w-full bg-white border-gray-300 rounded-md text-sm p-3 focus:ring-blue-500 focus:border-blue-500" rows="4">Prospect-led: Dubai expansion and ISO audits create a hard deadline.</textarea>
+                </div>
+                <div class="lg:col-span-4">
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Gap Analysis</label>
+                    <textarea class="w-full bg-white border-gray-300 rounded-md text-sm p-3 focus:ring-blue-500 focus:border-blue-500" rows="4"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Manager Notes Section -->
+<div class="mt-12">
+    <h3 class="text-lg font-semibold text-gray-800">Manager Notes & Actions</h3>
+    <div class="mt-3 sfdc-card p-4">
+        <textarea class="w-full border-gray-300 rounded-md text-sm p-3 focus:ring-blue-500 focus:border-blue-500" rows="4" placeholder="Enter your coaching notes and next steps for the AE..."></textarea>
+        <div class="text-right mt-3">
+            <button class="sfdc-button text-sm font-bold py-2 px-4 rounded-md">Save Notes</button>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript for interactive elements -->
+<script>
+    /**
+     * Updates the background color of a dropdown based on its selected value.
+     * @param {HTMLSelectElement} selectElement The dropdown element that triggered the change.
+     */
+    function updateDropdownColor(selectElement) {
+        // Remove any existing color classes to reset the state
+        selectElement.classList.remove('y', 'n', 'p');
+        
+        // Add the new class based on the selected value
+        const selectedValue = selectElement.value.toLowerCase();
+        selectElement.classList.add(selectedValue);
+    }
+
+    // Initialize all dropdowns with the correct color on load
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.status-select').forEach(select => {
+            updateDropdownColor(select);
+        });
+    });
+</script>

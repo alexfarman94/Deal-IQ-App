@@ -1,0 +1,171 @@
+<style>
+    .business-case-tab {
+        border-bottom: 3px solid transparent;
+        transition: all 0.2s ease-in-out;
+    }
+    .business-case-tab.active {
+        border-bottom-color: #0070d2;
+        color: #0070d2;
+        font-weight: 600;
+    }
+    .bc-table th {
+        background-color: #f9fafb;
+        padding: 0.75rem;
+        text-align: left;
+        font-weight: 600;
+        color: #4b5563;
+    }
+    .bc-table td {
+        padding: 0.75rem;
+        border-bottom: 1px solid #e5e7eb;
+    }
+</style>
+
+<div class="space-y-6">
+    <div class="flex justify-between items-center">
+        <h2 class="text-2xl font-bold text-gray-800">Business Case Builder</h2>
+    </div>
+
+    <!-- Tab Selector -->
+    <div class="border-b border-gray-200">
+        <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+            <button id="btn-champion" onclick="switchCase('champion')" class="business-case-tab active py-4 px-1 text-lg">Champion Business Case</button>
+            <button id="btn-executive" onclick="switchCase('executive')" class="business-case-tab py-4 px-1 text-lg">Executive Business Case</button>
+        </nav>
+    </div>
+
+    <!-- Champion Business Case Content -->
+    <div id="case-champion" class="space-y-6">
+        <div class="sfdc-card p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">Executive Summary</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">Northern Gas & Power’s growth has out-paced the spreadsheets and “People HR” tools the team relies on today. As Maria put it, “People HR is just an admin platform—people don’t engage with it… If we had everything in one software, life would be much easier”. Dan echoed the same pain from the recruitment side: “We’ve never had a working ATS; everything we do is manual”.</p>
+            <p class="text-sm text-gray-600 mt-2 leading-relaxed">The linchpin problem is clear: manual, fragmented HR and recruiting processes are consuming scarce People-team capacity, slowing the Dubai expansion, and hurting employee experience across Malta, the UK and soon the UAE. HiBob (“Bob”) eliminates that drag with one global, employee-friendly platform—live in weeks, not months.</p>
+        </div>
+
+        <div class="sfdc-card p-6">
+             <h3 class="text-xl font-semibold text-gray-800 mb-4">Our Understanding of Your Challenges</h3>
+             <div class="overflow-x-auto">
+                <table class="min-w-full text-sm bc-table">
+                    <thead><tr><th>Pain Theme</th><th>What We Heard</th><th>Why It Hurts</th></tr></thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr><td>Admin overload & duplicate data</td><td>Manual onboarding, offers and trackers in Excel; recruiters spend 20-30 min per candidate on tasks Bob can automate</td><td>HR time diverted from strategic projects; higher risk of errors</td></tr>
+                        <tr><td>Poor employee & manager engagement</td><td>Employees “don’t engage” with People HR, so HR is the bottleneck for updates and approvals</td><td>Slower decisions; HR seen as tactical not strategic</td></tr>
+                        <tr><td>Global growth & compliance risk</td><td>New Dubai office plus Malta & UK need localized policies, accurate holiday accruals, single Slack-connected hub</td><td>Fines, reputation damage and delay if policies or data are wrong</td></tr>
+                        <tr><td>Resource constraints</td><td>Small HR/TA team must support 600-800 employees (est.) without hiring more headcount</td><td>Every hour freed = capacity to support expansion</td></tr>
+                    </tbody>
+                </table>
+             </div>
+        </div>
+
+        <div class="sfdc-card p-6">
+             <h3 class="text-xl font-semibold text-gray-800 mb-4">A Potential Blueprint for Success</h3>
+             <div class="overflow-x-auto">
+                <table class="min-w-full text-sm bc-table">
+                     <thead><tr><th>Required Outcome</th><th>HiBob Module / Capability</th><th>How It Delivers</th><th>Proof Point</th></tr></thead>
+                     <tbody class="divide-y divide-gray-200">
+                        <tr><td>Fast, compliant global launch</td><td>Core HR with country-specific time-off and policies</td><td>Pre-built localisation + self-implementation cuts roll-out time by 50–75 %</td><td>ZeroNorth launched in 35 days across 11 countries</td></tr>
+                        <tr><td>Recruit & onboard at scale</td><td>ATS + Onboarding</td><td>One-click job posting, automated task lists; Slack notifications</td><td>TourRadar saved 40 hrs admin per week</td></tr>
+                        <tr><td>Drive adoption & engagement</td><td>Bob UX + Slack integration</td><td>Mobile-first UI, workflows in Slack; clubs & recognition</td><td>CitizenM saw engagement surge after moving from legacy HRIS</td></tr>
+                        <tr><td>Keep HR lean while growing</td><td>Self-service, analytics</td><td>Manager dashboards, automated workflows reduce HR requests</td><td>BigID scaled 5× without adding HR headcount</td></tr>
+                     </tbody>
+                </table>
+             </div>
+        </div>
+        
+        <div class="sfdc-card p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Strategic Coaching & Gap Analysis (Champion)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-gray-50 p-4 rounded-lg border">
+                    <h4 class="font-bold text-gray-700">Gap 1: Quantifying Financial Impact</h4>
+                    <p class="text-sm text-gray-600 mt-1">Weakness: HR-productivity and attrition savings use generic benchmarks.</p>
+                    <p class="text-sm font-semibold mt-3">Questions to Ask:</p>
+                    <ul class="list-disc list-inside text-sm mt-1 space-y-1">
+                        <li>“Roughly how many full-time hours per week does your team spend on onboarding, offer creation, and leave admin today?”</li>
+                        <li>“What is NGP’s fully-loaded cost to replace a mid-level engineer or sales rep?”</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg border">
+                    <h4 class="font-bold text-gray-700">Gap 2: Validating the Economic Buyer</h4>
+                    <p class="text-sm text-gray-600 mt-1">Weakness: We assume Scott signs the contract but have not captured his top-3 decision criteria or budget constraints.</p>
+                    <p class="text-sm font-semibold mt-3">Questions to Ask:</p>
+                    <ul class="list-disc list-inside text-sm mt-1 space-y-1">
+                        <li>“Scott, when approving HR tech investments, what metrics carry the most weight for you—cost avoidance, productivity, risk?”</li>
+                        <li>“Could you clarify the approval chain after you sign?”</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg border">
+                    <h4 class="font-bold text-gray-700">Gap 3: Strengthening Urgency</h4>
+                    <p class="text-sm text-gray-600 mt-1">Weakness: Pain is acknowledged but not yet tied to a missed business objective.</p>
+                    <p class="text-sm font-semibold mt-3">Questions to Ask:</p>
+                     <ul class="list-disc list-inside text-sm mt-1 space-y-1">
+                        <li>“Can you recall a recent instance where manual onboarding or data errors delayed the Dubai project?”</li>
+                        <li>“If we launched Bob in November versus January, what incremental benefit would that unlock?”</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Executive Business Case Content -->
+    <div id="case-executive" class="hidden space-y-6">
+        <div class="sfdc-card p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">The Strategic Imperative (Executive Summary)</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">Northern Gas & Power’s global expansion is being throttled by manual, fragmented HR and recruiting processes. Maria was blunt: “We all hate People HR…it’s an admin platform. People do not engage, and we duplicate applications”. Dan quantified the hidden cost: every offer today means “20–30 minutes of admin we should be spending on sourcing”.</p>
+            <p class="text-sm text-gray-600 mt-2 leading-relaxed">Doing nothing for the next 12 months will rob the business of ≈ £47 k per month in avoidable cost and lost productivity. That drag directly jeopardises the Dubai office launch and the board-mandated EBITDA target for FY 2026.</p>
+        </div>
+
+        <div class="sfdc-card p-6">
+             <h3 class="text-xl font-semibold text-gray-800 mb-4">The Financial Justification for Investment</h3>
+             <div class="overflow-x-auto">
+                <table class="min-w-full text-sm bc-table">
+                     <thead><tr><th>Value Lever</th><th>Annual £ Impact</th><th>Stakeholder Win Story</th></tr></thead>
+                     <tbody class="divide-y divide-gray-200">
+                        <tr><td>HR productivity – 40 hrs/week automated (≈1.1 FTE)</td><td class="font-bold text-green-600">£73 k</td><td>Scott (People Director) can redeploy budget to hire a Dubai People Partner immediately.</td></tr>
+                        <tr><td>Manager self-service – 1 hr/week × 100 managers</td><td class="font-bold text-green-600">£260 k</td><td>Sales & Ops Leaders recover revenue-producing hours previously lost to HR requests.</td></tr>
+                        <tr><td>Attrition reduction – cut voluntary churn 2 % (≈16 heads)</td><td class="font-bold text-green-600">£160 k</td><td>CFO protects margin by avoiding back-fill and ramp-up costs.</td></tr>
+                        <tr><td>Tool consolidation – retire People HR + point ATS + onboarding apps</td><td class="font-bold text-green-600">£70 k</td><td>IT & Procurement simplify vendor stack and eliminate hidden CPI uplifts.</td></tr>
+                        <tr class="bg-gray-100 font-bold"><td>Total Verified Benefit</td><td colspan="2">£563 k</td></tr>
+                     </tbody>
+                </table>
+                <div class="mt-4 text-center">
+                    <p class="text-lg">Year-1 ROI: <span class="font-bold text-green-700">6.6 ×</span> | Payback: <span class="font-bold text-green-700">< 3 months</span></p>
+                    <p class="text-sm text-red-600 mt-1">Cost of Inaction: £563 k / year ⇒ £1.69 m lost over a standard three-year budget cycle.</p>
+                </div>
+             </div>
+        </div>
+
+        <div class="sfdc-card p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Strategic Coaching & Gap Analysis (Executive)</h3>
+            <p class="text-base mb-4">Overall Strength: <span class="font-bold">★★★★☆ (4 / 5)</span> - Financial model is credible and tightly linked to stakeholder wins; final CFO approval data still pending.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-gray-50 p-4 rounded-lg border">
+                    <h4 class="font-bold text-gray-700">Gap 1: Sharpen the Attrition Number</h4>
+                    <p class="text-sm text-gray-600 mt-1">Weakness: 2% churn reduction is assumed, not evidenced.</p>
+                    <p class="text-sm font-semibold mt-3">Questions to Ask:</p>
+                    <ul class="list-disc list-inside text-sm mt-1 space-y-1">
+                        <li>“What was voluntary turnover in FY 2024 by region? Even a ballpark % will let us replace the benchmark with NGP data.”</li>
+                        <li>“What is the fully-loaded replacement cost for a quota-carrying sales rep versus a back-office role?”</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg border">
+                    <h4 class="font-bold text-gray-700">Gap 2: Confirm Manager Productivity</h4>
+                    <p class="text-sm text-gray-600 mt-1">Weakness: 100 managers estimated from head-count ratio benchmarks.</p>
+                    <p class="text-sm font-semibold mt-3">Questions to Ask:</p>
+                    <ul class="list-disc list-inside text-sm mt-1 space-y-1">
+                        <li>“How many employees currently have direct-report responsibility?”</li>
+                        <li>“Roughly how many HR-related emails or approvals does a line manager handle per week today?”</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg border">
+                    <h4 class="font-bold text-gray-700">Gap 3: Paper Process Clarity</h4>
+                    <p class="text-sm text-gray-600 mt-1">Weakness: Legal review timeline is assumed at two weeks.</p>
+                    <p class="text-sm font-semibold mt-3">Questions to Ask:</p>
+                     <ul class="list-disc list-inside text-sm mt-1 space-y-1">
+                        <li>“Does Legal require a red-line cycle before signature, or can we agree on standard HiBob T&Cs up-front?”</li>
+                        <li>“Are any InfoSec questionnaires or data-processing addenda mandatory for sign-off?”</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

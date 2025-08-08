@@ -1,0 +1,80 @@
+body {
+    font-family: 'Inter', 'Salesforce Sans', sans-serif;
+    background-color: #f3f4f6;
+}
+.sfdc-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #dddbda;
+}
+.sfdc-tab {
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease-in-out;
+    color: #54698d;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+}
+.sfdc-tab:hover {
+    border-bottom-color: #0070d2;
+    color: #005fb2;
+}
+.sfdc-tab.active {
+    border-bottom-color: #0070d2;
+    color: #0070d2;
+    font-weight: 700;
+}
+.sfdc-card {
+    background-color: #ffffff;
+    border-radius: 0.25rem;
+    border: 1px solid #dddbda;
+    box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05);
+}
+.sfdc-button {
+    background-color: #0070d2;
+    color: white;
+    border: 1px solid #0070d2;
+    transition: background-color 0.2s;
+}
+.sfdc-button:hover {
+    background-color: #005fb2;
+}
+.gauge-container {
+    position: relative;
+    width: 150px;
+    height: 75px;
+    overflow: hidden;
+}
+.gauge-background {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border: 20px solid #e5e7eb;
+    border-radius: 50%;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+    transform: rotate(-135deg);
+}
+.gauge-fill {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border: 20px solid #f59e0b; /* Yellow/Orange for mid-range score */
+    border-radius: 50%;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+    transform: rotate(-135deg);
+    transition: transform 1s ease-in-out;
+}
+.gauge-text {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.risk-red { background-color: #fee2e2; color: #991b1b; }
+.risk-amber { background-color: #fef3c7; color: #92400e; }
+.risk-green { background-color: #dcfce7; color: #166534; }

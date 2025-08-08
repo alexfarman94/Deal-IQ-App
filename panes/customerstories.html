@@ -1,0 +1,162 @@
+<style>
+    /* Custom styles for filter tags and story cards */
+    .filter-tag {
+        transition: all 0.2s ease-in-out;
+    }
+    .filter-tag.selected {
+        background-color: #1e40af; /* blue-800 */
+        color: white;
+        font-weight: 600;
+    }
+    .story-card {
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+    .story-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+</style>
+
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+    <!-- Left Column: Filtering Panel -->
+    <div class="lg:col-span-1">
+        <div class="sfdc-card p-6 sticky top-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Find a Story</h2>
+            
+            <!-- AI Suggested Filters -->
+            <div>
+                <h3 class="font-semibold text-gray-700">AI-Suggested Filters for NGP:</h3>
+                <div class="flex flex-wrap gap-2 mt-2">
+                    <button class="filter-tag selected text-xs bg-blue-100 text-blue-800 py-1 px-3 rounded-full hover:bg-blue-200">Energy Sector</button>
+                    <button class="filter-tag selected text-xs bg-blue-100 text-blue-800 py-1 px-3 rounded-full hover:bg-blue-200">Global Expansion</button>
+                    <button class="filter-tag text-xs bg-gray-100 text-gray-800 py-1 px-3 rounded-full hover:bg-gray-200">Mid-Market</button>
+                </div>
+            </div>
+
+            <hr class="my-6 border-gray-200">
+
+            <!-- Manual Filters -->
+            <div class="space-y-6">
+                <div>
+                    <label class="text-sm font-semibold text-gray-600">Industry</label>
+                    <select class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm">
+                        <option>All Industries</option>
+                        <option selected>Energy & Utilities</option>
+                        <option>Technology</option>
+                        <option>Financial Services</option>
+                        <option>Manufacturing</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-sm font-semibold text-gray-600">Company Size</label>
+                    <div class="mt-2 space-y-2 text-sm">
+                        <label class="flex items-center"><input type="radio" name="size" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500"> <span class="ml-2">1 - 500</span></label>
+                        <label class="flex items-center"><input type="radio" name="size" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500" checked> <span class="ml-2">501 - 2,000</span></label>
+                        <label class="flex items-center"><input type="radio" name="size" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500"> <span class="ml-2">2,001+</span></label>
+                    </div>
+                </div>
+                <div>
+                    <label class="text-sm font-semibold text-gray-600">Challenges Solved</label>
+                     <div class="flex flex-wrap gap-2 mt-2">
+                        <button class="filter-tag selected text-xs bg-blue-100 text-blue-800 py-1 px-3 rounded-full hover:bg-blue-200">Global Expansion</button>
+                        <button class="filter-tag text-xs bg-gray-100 text-gray-800 py-1 px-3 rounded-full hover:bg-gray-200">Manual Onboarding</button>
+                        <button class="filter-tag text-xs bg-gray-100 text-gray-800 py-1 px-3 rounded-full hover:bg-gray-200">Low Engagement</button>
+                        <button class="filter-tag text-xs bg-gray-100 text-gray-800 py-1 px-3 rounded-full hover:bg-gray-200">Poor Analytics</button>
+                    </div>
+                </div>
+            </div>
+
+             <div class="mt-8 border-t pt-6">
+                <button class="w-full sfdc-button font-bold py-2 px-4 rounded-md">Search</button>
+                <button class="w-full text-center text-sm text-gray-500 mt-2 hover:text-gray-700">Clear Filters</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Story Results -->
+    <div class="lg:col-span-3">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-xl font-bold text-gray-800">Customer Stories</h2>
+            <p class="text-sm text-gray-500">Showing 3 relevant stories</p>
+        </div>
+        <div class="space-y-6">
+            <!-- Story Card 1 -->
+            <div class="sfdc-card story-card p-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="font-bold text-lg text-indigo-700">Amdaris</p>
+                        <p class="text-sm text-gray-500">Software, Mid-Market</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">High Relevance</span>
+                    </div>
+                </div>
+                <p class="text-sm mt-3 text-gray-600"><strong>Relevance:** Solved the exact problem of scaling globally without increasing HR headcount. They supported 200% growth with Bob's automated workflows.</p>
+                <div class="mt-4 pt-4 border-t border-gray-200">
+                    <h4 class="font-semibold text-sm text-gray-700">Key Highlights:</h4>
+                    <ul class="list-disc list-inside text-sm mt-2 space-y-1 text-gray-600">
+                        <li>Scaled from 250 to 800+ employees across 6 countries.</li>
+                        <li>Automated onboarding reduced HR admin time by 60%.</li>
+                        <li>Achieved 95% platform adoption in the first 90 days.</li>
+                    </ul>
+                </div>
+                <div class="mt-4 text-right">
+                    <button class="text-sm text-blue-600 font-semibold hover:underline">View Full Story</button>
+                    <button class="sfdc-button text-sm font-bold py-2 px-3 ml-4 rounded-md">Add to Presentation</button>
+                </div>
+            </div>
+            
+            <!-- Story Card 2 -->
+            <div class="sfdc-card story-card p-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="font-bold text-lg text-indigo-700">IDH</p>
+                        <p class="text-sm text-gray-500">Business Services, Mid-Market</p>
+                    </div>
+                     <div class="text-right">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">High Relevance</span>
+                    </div>
+                </div>
+                <p class="text-sm mt-3 text-gray-600"><strong>Relevance:** Successfully unified HR across 15 countries and 30 sites, proving Bob's ability to handle complex, multi-location compliance and culture.</p>
+                <div class="mt-4 pt-4 border-t border-gray-200">
+                    <h4 class="font-semibold text-sm text-gray-700">Key Highlights:</h4>
+                    <ul class="list-disc list-inside text-sm mt-2 space-y-1 text-gray-600">
+                        <li>Centralized HR data, providing a single source of truth for the first time.</li>
+                        <li>Custom workflows for local compliance needs in each country.</li>
+                        <li>Manager self-service reduced HR ticket volume by 45%.</li>
+                    </ul>
+                </div>
+                 <div class="mt-4 text-right">
+                    <button class="text-sm text-blue-600 font-semibold hover:underline">View Full Story</button>
+                    <button class="sfdc-button text-sm font-bold py-2 px-3 ml-4 rounded-md">Add to Presentation</button>
+                </div>
+            </div>
+
+            <!-- Story Card 3 -->
+            <div class="sfdc-card story-card p-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="font-bold text-lg text-indigo-700">Utility Warehouse</p>
+                        <p class="text-sm text-gray-500">Energy & Utilities, Enterprise</p>
+                    </div>
+                     <div class="text-right">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">Medium Relevance</span>
+                    </div>
+                </div>
+                <p class="text-sm mt-3 text-gray-600"><strong>Relevance:** A UK-based energy company that solved major data fragmentation and reporting challenges similar to NGP's current state.</p>
+                <div class="mt-4 pt-4 border-t border-gray-200">
+                    <h4 class="font-semibold text-sm text-gray-700">Key Highlights:</h4>
+                    <ul class="list-disc list-inside text-sm mt-2 space-y-1 text-gray-600">
+                        <li>Replaced 5 disparate systems with HiBob as the central HR hub.</li>
+                        <li>Built real-time analytics dashboards for the leadership team.</li>
+                        <li>Improved data accuracy for regulatory reporting by 99%.</li>
+                    </ul>
+                </div>
+                 <div class="mt-4 text-right">
+                    <button class="text-sm text-blue-600 font-semibold hover:underline">View Full Story</button>
+                    <button class="sfdc-button text-sm font-bold py-2 px-3 ml-4 rounded-md">Add to Presentation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

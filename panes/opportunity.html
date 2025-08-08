@@ -1,0 +1,139 @@
+<style>
+    /* Styles for the circular progress bar */
+    .progress-ring__circle {
+        transition: stroke-dashoffset 0.5s;
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+    }
+</style>
+
+<!-- Top Section: Score and Snapshot -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- Left Column: Opportunity Score -->
+    <div class="md:col-span-1">
+        <div class="sfdc-card p-6 text-center h-full flex flex-col">
+            <h3 class="text-lg font-semibold text-gray-700 mb-4">Opportunity Score</h3>
+            <div class="relative inline-flex items-center justify-center">
+                <svg class="w-40 h-40" x-data="{ circumference: 2 * 22 / 7 * 60 }">
+                    <circle class="text-gray-200" stroke-width="12" stroke="currentColor" fill="transparent" r="60" cx="80" cy="80" />
+                    <circle id="progress-circle" class="text-blue-600 progress-ring__circle" stroke-width="12" :stroke-dasharray="circumference" stroke-dashoffset="calc(circumference - (82 / 100) * circumference))" stroke-linecap="round" stroke="currentColor" fill="transparent" r="60" cx="80" cy="80" />
+                </svg>
+                <span class="absolute text-4xl font-bold text-gray-800">82<span class="text-2xl text-gray-500">/100</span></span>
+            </div>
+            <p class="text-xs text-gray-500 mt-2">High-potential account based on ICP fit and recent buying signals.</p>
+            <div class="mt-4 pt-4 border-t border-gray-200 flex-grow">
+                 <h3 class="text-lg font-semibold text-gray-700 mb-4">Key Scoring Factors:</h3>
+                 <ul class="space-y-3 text-sm text-left">
+                     <li class="flex items-start">
+                        <p class="text-xs text-green-700 bg-green-50 p-2 rounded-md w-full">✓ <strong>ICP Fit:</strong> Multinational, Mid-Market, Energy Sector.</p>
+                    </li>
+                    <li class="flex items-start">
+                        <p class="text-xs text-green-700 bg-green-50 p-2 rounded-md w-full">✓ <strong>Buying Signal:</strong> Recently posted "Head of People" role on LinkedIn.</p>
+                    </li>
+                     <li class="flex items-start">
+                        <p class="text-xs text-yellow-700 bg-yellow-50 p-2 rounded-md w-full">~ <strong>Tech Stack:</strong> Uses Sage (known integration) but also Jira (potential complexity).</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Details -->
+    <div class="md:col-span-2">
+        <div class="sfdc-card p-6 h-full">
+            <h3 class="text-lg font-bold text-gray-800">Company Snapshot & Talking Points</h3>
+            <p class="mt-2 text-sm text-gray-600"><strong>Summary:</strong> Northern Gas & Power is a fast-growing energy procurement consultant expanding aggressively into the Middle East (Dubai, Saudi Arabia). Recent news highlights their focus on digital transformation to support this global scale.</p>
+            <div class="mt-4">
+                <h4 class="font-semibold text-gray-700">AI-Generated Talking Points for First Call:</h4>
+                <ul class="text-sm mt-2 list-disc list-inside space-y-1 text-gray-700">
+                    <li>"I saw your recent expansion into Dubai. How are you planning to manage HR and hiring processes consistently across both your established UK/EU offices and these new markets?"</li>
+                    <li>"With your focus on digital transformation, how does your current HR tech stack support the real-time data and reporting needs for a global, multi-currency business?"</li>
+                    <li>"As you hire key roles like the new 'Head of People', what are the biggest challenges in providing them with the tools they need to be strategic from day one?"</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Section: Value Pyramid -->
+<div class="mt-6">
+    <div class="sfdc-card p-4">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-xl font-bold text-gray-800">Value Pyramid: Which challenges are we looking to solve?</h2>
+            <button class="sfdc-button text-sm font-bold py-2 px-4 rounded-md flex items-center transition-transform transform hover:scale-105">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h5M20 20v-5h-5M4 4l16 16"/></svg>
+                <span>Refresh with AI</span>
+            </button>
+        </div>
+        <div class="text-center bg-red-100 text-red-800 font-bold py-2 rounded-md">"Establish a digital-first culture by April 2027"</div>
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Column 1: Revenue Generation -->
+            <div class="flex flex-col space-y-4">
+                <div class="text-center font-bold text-gray-700">Revenue Generation</div>
+                <div class="bg-gray-50 p-3 rounded-md border flex-1">
+                    <p class="text-xs font-semibold">Business Objective</p>
+                    <p class="text-sm mt-1">Increase production of automobiles by <span class="font-bold text-green-600">10%</span>, driving revenue of <span class="font-bold text-green-600">£30m</span> p.a.</p>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-md border flex-1">
+                    <p class="text-xs font-semibold">Key Challenge & Root Cause</p>
+                    <p class="text-sm mt-1"><span class="font-bold text-red-600">£55m</span> of potential revenue is lost through decreased output p.a.:</p>
+                    <ul class="text-xs mt-1 list-disc list-inside">
+                        <li>Manufacturing downtime → machine downtime exceeding <span class="font-bold">50 hrs</span> due to ineffective predictive maintenance, resulting in <span class="font-bold">£34m</span> of missed revenue.</li>
+                        <li>Supply chain disruption → manual inventory management driving parts shortages, resulting in <span class="font-bold">£21m</span> of missed revenue.</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-md border flex-1">
+                    <p class="text-xs font-semibold">Examples</p>
+                    <p class="text-sm mt-1">Avg. downtime of hybrid cars was <span class="font-bold">95 hrs</span> in Q1, resulting in <span class="font-bold">£11m</span> of missed revenue through stalled production.</p>
+                    <p class="text-xs mt-2 italic">"We need to <span class="font-bold">leverage AI to anticipate issues</span>... to <span class="font-bold">hit our production quotas</span>..." - Senior Production Manager</p>
+                </div>
+            </div>
+            <!-- Column 2: Cost Reduction -->
+            <div class="flex flex-col space-y-4">
+                <div class="text-center font-bold text-gray-700">Cost Reduction</div>
+                <div class="bg-gray-50 p-3 rounded-md border flex-1">
+                    <p class="text-xs font-semibold">Business Objective</p>
+                    <p class="text-sm mt-1">Increase process efficiencies by <span class="font-bold text-green-600">25%</span> to reduce waste, saving <span class="font-bold text-green-600">£28m</span> p.a.</p>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-md border flex-1">
+                    <p class="text-xs font-semibold">Key Challenge & Root Cause</p>
+                    <p class="text-sm mt-1"><span class="font-bold text-red-600">£36m</span> is lost through excess operating costs p.a.:</p>
+                    <ul class="text-xs mt-1 list-disc list-inside">
+                        <li>Poor quality control → <span class="font-bold">30%</span> of vehicles requiring rework, costing <span class="font-bold">£28m</span>.</li>
+                        <li>Excessive energy consumption → surplus utility costs of <span class="font-bold">£8m</span>.</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-md border flex-1">
+                    <p class="text-xs font-semibold">Examples</p>
+                    <p class="text-sm mt-1"><span class="font-bold">~65%</span> of new EVs in FY24 required unexpected modifications, increasing op costs by <span class="font-bold">37% (£19m)</span>.</p>
+                    <p class="text-xs mt-2 italic">"We are <span class="font-bold">wasting millions</span>... If we could analyse patterns in energy usage... we could save <span class="font-bold">£8m+ a year</span>." - Chief Operating Officer</p>
+                </div>
+            </div>
+            <!-- Column 3: Cost Avoidance -->
+            <div class="flex flex-col space-y-4">
+                <div class="text-center font-bold text-gray-700">Cost Avoidance</div>
+                <div class="bg-gray-50 p-3 rounded-md border flex-1">
+                    <p class="text-xs font-semibold">Business Objective</p>
+                    <p class="text-sm mt-1">Reduce employee turnover by <span class="font-bold text-green-600">15%</span>, preventing <span class="font-bold text-green-600">£7m</span> in attrition costs p.a.</p>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-md border flex-1">
+                    <p class="text-xs font-semibold">Key Challenge & Root Cause</p>
+                    <p class="text-sm mt-1">Turnover is at a 5-year high of <span class="font-bold">32%</span>, costing <span class="font-bold">£12m</span> in recruitment & training p.a.:</p>
+                    <ul class="text-xs mt-1 list-disc list-inside">
+                        <li>Limited development → <span class="font-bold">82%</span> of leavers transfer to competitors.</li>
+                        <li>Low job satisfaction → employees spend <span class="font-bold">42%</span> of their time on manual tasks.</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-md border flex-1">
+                    <p class="text-xs font-semibold">Examples</p>
+                    <p class="text-sm mt-1">Only <span class="font-bold">36%</span> of engineers think they will stay another year, driving <span class="font-bold">£4m</span> in potential attrition costs.</p>
+                    <p class="text-xs mt-2 italic">"People are crying out for new challenges... but they first need to build the right skills and garner leadership support." - Chief People Officer</p>
+                </div>
+            </div>
+        </div>
+         <div class="text-center bg-green-100 text-green-800 font-bold py-2 rounded-md mt-4">Achieve margins of 10%+</div>
+    </div>
+</div>
+
+<!-- Alpine.js for the progress ring animation -->
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>

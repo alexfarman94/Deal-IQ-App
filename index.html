@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Sales Co-Pilot - Northern Gas & Power</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Salesforce+Sans:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-screen-2xl mx-auto sfdc-card overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <div class="lg:col-span-3">
+                <!-- Header Section -->
+                <header class="sfdc-header p-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                        <div>
+                            <h1 class="text-2xl font-bold text-gray-800">Northern Gas & Power</h1>
+                            <p class="text-sm text-gray-500">Opportunity • £250,000 • Stage: Evaluation</p>
+                        </div>
+                        <div class="mt-4 md:mt-0 text-sm text-gray-600 space-y-1">
+                            <p><strong>Close Date:</strong> 31/08/2025</p>
+                            <p><strong>Account Owner:</strong> Alex Farman</p>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Tabs Section -->
+                <div class="border-b border-gray-200 bg-gray-50">
+                    <nav class="-mb-px flex space-x-6 px-6" aria-label="Tabs">
+                        <button onclick="changeTab('opportunity')" id="tab-opportunity" class="sfdc-tab py-4 px-1 text-sm font-medium">Opportunity Co-Pilot</button>
+                        <button onclick="changeTab('dealreview')" id="tab-dealreview" class="sfdc-tab py-4 px-1 text-sm font-medium">Deal Review</button>
+                        <button onclick="changeTab('dealiq')" id="tab-dealiq" class="sfdc-tab py-4 px-1 text-sm font-medium">DealIQ Analysis</button>
+                        <button onclick="changeTab('businesscase')" id="tab-businesscase" class="sfdc-tab py-4 px-1 text-sm font-medium">Business Case Builder</button>
+                        <button onclick="changeTab('customerstories')" id="tab-customerstories" class="sfdc-tab py-4 px-1 text-sm font-medium">Customer Story Engine</button>
+                        <button onclick="changeTab('oversight')" id="tab-oversight" class="sfdc-tab py-4 px-1 text-sm font-medium">Executive Oversight</button>
+                    </nav>
+                </div>
+
+                <!-- Content Pane Container -->
+                <main id="main-content-pane" class="p-6">
+                    <!-- Content will be loaded here by JavaScript -->
+                </main>
+            </div>
+
+            <!-- Demo Guide Column -->
+            <aside id="explanation-pane" class="lg:col-span-1 bg-gray-50 p-6 border-l border-gray-200">
+                <!-- Explanation will be loaded here by JavaScript -->
+            </aside>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

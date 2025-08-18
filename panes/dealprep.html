@@ -1,0 +1,72 @@
+<style>
+    /* Styles are scoped here and don't need to be moved */
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+    .card { background-color: #ffffff; border-radius: 0.75rem; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+    .card-header { display: flex; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid #e2e8f0; }
+    .card-title { font-size: 1.125rem; font-weight: 600; color: #1e293b; }
+    .ai-content { padding: 1.5rem; color: #334155; font-size: 0.95rem; line-height: 1.65; }
+    .ai-content h1, .ai-content h2, .ai-content h3 { font-weight: 600; margin-top: 1rem; margin-bottom: 0.5rem; color: #1e293b; }
+    .ai-content ul { list-style-type: none; padding-left: 0; }
+    .ai-content li { position: relative; padding-left: 1.5rem; margin-bottom: 0.6rem; }
+    .ai-content li::before { content: '•'; position: absolute; left: 0; top: 0; color: #3b82f6; font-weight: bold; }
+    .ai-content p { margin-bottom: 0.5rem; }
+    .ai-content strong { font-weight: 600; color: #0f172a; }
+    .ai-content table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    .ai-content th, .ai-content td { border: 1px solid #e2e8f0; padding: 0.75rem 1rem; text-align: left; vertical-align: top; }
+    .ai-content th { background-color: #f8fafc; font-weight: 600; }
+    .ai-content .quote { font-style: italic; color: #475569; display: inline-block; margin-top: 0.1rem; }
+    .btn { padding: .55rem .9rem; border-radius: .6rem; border: 1px solid #cbd5e1; background: white; color: #0f172a; font-weight: 500; }
+    .btn:hover { background: #f8fafc; }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .btn-primary { padding: .55rem .9rem; border-radius: .6rem; background: #4f46e5; color: white; font-weight: 600; }
+    .btn-primary:hover { background: #4338ca; }
+    .custom-list-item { padding: 1rem 0; border-bottom: 1px solid #f1f5f9; }
+    .custom-list-item:last-child { border-bottom: none; padding-bottom: 0; }
+  </style>
+  
+  <div class="max-w-5xl mx-auto space-y-6">
+    <header class="pb-4 border-b border-slate-200">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 class="text-3xl font-bold text-slate-800">SE Deal Strategy Sheet</h1>
+          <p class="text-base text-slate-500 mt-1">Auto‑populated summary for: <span id="dp-account-name" class="font-semibold text-indigo-600"></span></p>
+          <p class="text-sm text-slate-400 mt-1">Last refreshed: <span id="dp-last-updated">—</span></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="refreshBtn" class="btn" type="button">Refresh with AI</button>
+          <button id="downloadBtn" class="btn-primary" type="button">Download Win‑Plan (.xlsx)</button>
+        </div>
+      </div>
+    </header>
+  
+    <main class="space-y-6">
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Executive Summary &amp; Business Objectives</h2></div>
+        <div id="dp-executive-summary" class="ai-content"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Suggested Win Themes</h2></div>
+        <div id="dp-suggested-win-themes" class="ai-content"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Current Pains &amp; Challenges</h2></div>
+        <div id="dp-pains-challenges" class="ai-content"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Key Solution Requirements (Decision Criteria)</h2></div>
+        <div id="dp-solution-requirements" class="ai-content !p-6"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Current Business Tools &amp; Stack</h2></div>
+        <div id="dp-current-tools" class="ai-content"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Key Stakeholders in Evaluation</h2></div>
+        <div id="dp-stakeholder-content" class="ai-content"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Competitive Landscape</h2></div>
+        <div id="dp-competitive-tech" class="ai-content"></div>
+      </div>
+    </main>
+  </div>
